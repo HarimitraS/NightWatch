@@ -1,35 +1,57 @@
-﻿# 🌙 NIGHTWATCH — MORNING REPORT
-**Overnight Code Quality Summary | December 22–23, 2026**
+# 🌙 NIGHTWATCH — MORNING REPORT
 
-## Overnight monitoring
-- Duration: 6 hours
-- Start: 13:54:56 UTC
-- End: 19:54:56 UTC
+**Generated:** 2026-12-23T18:24:04.991Z
+
+## 1. Overnight monitoring
+
+- Started: 2026-12-22T13:54:56.117Z
+- Finished: 2026-12-22T19:54:56.117Z
+- Duration: 6.00 hours
 - Completed cycles: 6
-- Early termination: No
-- All six cycles completed with `no_action`. No actionable finding was selected during this monitoring session.
+- Stopped early: false
+- Successful cycle records: 6
+- Cycle outcomes: no_action, no_action, no_action, no_action, no_action, no_action
 
-## Separate investigation
+All monitoring cycles returned **no_action**. No actionable finding was selected during this unattended session.
+
+## 2. Separate code investigation
+
 - Source: SonarQube Cloud
-- Finding: `python:S6985`
+- Rule: python:S6985
 - File: `24_gan_generation/32_generate_remaining.py`
-- Tirion proposed adding `weights_only=True` to the PyTorch model-loading call.
-- Human approval was received.
-- Patch was applied in an isolated Git worktree.
-- Python syntax validation passed.
+- Line: 163
+- Tirion investigation: READY
+- Investigation summary: Add weights_only=True to torch.load() when loading the GAN generator state dictionary to prevent arbitrary code execution vulnerabilities during pickle deserialization.
 
-## Recovery tests
-- Persistence tests: 8 passed, 0 failed.
-- Interrupted checkpoint recovery using a fresh process passed.
-- Event replay and corrupted-state handling were also tested.
+## 3. Human approval and patch
 
-## Items requiring attention
-1. Runtime compatibility of the model-loading change remains unverified.
+- Human approval: true
+- Approval source: human
+- Patch applied: true
+- Application method: APPLIED_BY_GIT
+- Changed file: `24_gan_generation/32_generate_remaining.py`
+
+## 4. Validation and recovery
+
+- Configured validation: COMPLETED
+- Validation passed: true
+- Check: python-syntax-selected-file
+- Result: syntax_compile_ok=true
+- Runtime checkpoint loading: NOT_YET_VERIFIED
+
+The separate persistence test suite also passed 8 of 8 tests, including interrupted checkpoint recovery using a fresh process.
+
+## 5. Items requiring attention
+
+1. Runtime model-loading compatibility has not yet been verified.
 2. SonarQube Quality Gate status remains unverified.
 3. The six unattended monitoring cycles did not select an actionable issue.
-4. A standalone automated morning-report generator is not yet implemented.
+4. The code change still requires human review before integration into the original repository.
 
-## Final status
-Monitoring completed. A separate investigation and approved patch succeeded through configured syntax validation. No automatic merge or push was performed.
+## 6. Final status
+
+The six-hour monitoring session completed. A separate SonarQube investigation resulted in a Tirion-proposed fix, human approval, patch application in an isolated worktree, and successful Python syntax validation.
+
+No automatic merge or push was performed.
 
 **NightWatch: AI proposes. Validation checks. Humans approve.**
