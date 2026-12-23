@@ -1,0 +1,19 @@
+{
+  "name": "nightwatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/persistence.test.js test/workflow.test.js test/sonarqube.test.js test/orchestrator.test.js test/entrypoint.test.js test/validation.test.js test/tirion.test.js",
+    "test:persistence": "node --test test/persistence.test.js",
+    "nightwatch:run": "node scripts/nightwatch.mjs run",
+    "nightwatch:resume": "node scripts/nightwatch.mjs resume"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.7.0",
+    "@future-agi/omega-memory": "1.7.0"
+  }
+}

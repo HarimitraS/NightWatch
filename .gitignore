@@ -1,0 +1,21 @@
+node_modules/
+.npm-cache/
+.env
+.env.*
+!.env.example
+runs/
+reports/
+
+# Preserve source and compatibility scripts
+!scripts/
+!scripts/**
+# Local agent state and configuration
+.omega/
+.tirion/
+.agents/
+
+# Local backups
+*.bak
+# Local configuration and backups
+config/nightwatch.config.json
+*.bak
